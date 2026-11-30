@@ -17,7 +17,8 @@ ICDC has more channels than CTDC, and they're more topical than audience-segment
 | `#icdc-devops` | `CKENP6AH3` | Deployment activity, infra changes, environment provisioning, AWS/cloud topology |
 | `#icdc-jenkins` | `CK37T2R0B` | CI/CD notifications, build/pipeline issues, Jenkins job failures |
 | `#icdc-test-questions` | `CNPLNFR2R` | QA coordination, test environment questions, test data clarifications |
-| `#icdc-security` | `C0AT3D3KJN6` | Security work — Invicti findings, vulnerability remediation, ICDC-4120 epic activity |
+| `#icdc-security` | `C0AT3D3KJN6` | **Security channel**: Invicti and Twistlock scan intake posts, triage, dispositions, NCI Security follow-ups. Fixes ship through `#icdc-software-releases`. |
+| `#icdc-software-releases` | `C0CAQP21JDC` | **Standing release channel** for every monthly release and hot fix: builds, release tags, QA sign-off, Stage and Prod deployments. Each release starts with a kickoff post naming its Fix Version. (Renamed from `#icdc-monthly-software-releases`.) |
 | `#icdc-monitoring` | `C023T6X65V5` | Production monitoring alerts, uptime, observability |
 | `#icdc-crdc` | `CU8CYPQKB` | Cross-team CRDC coordination (with the broader Cancer Research Data Commons program) |
 | `#icdc-links-resources` | `C04722U0W8N` | Reference links, documentation pointers, useful threads to retain |
@@ -27,9 +28,9 @@ ICDC has more channels than CTDC, and they're more topical than audience-segment
 ICDC also creates short-lived channels for specific work streams. **Do not document these individually in the SKILL.md** — by the time the entry stabilizes, the channel is closed. Recognize the patterns instead:
 
 - `#icdc-sprint-NN-planning` — per-sprint planning channels (e.g., `#icdc-sprint-44-planning`)
-- `#icdc-YYYY-qN-software-release` — per-release coordination (e.g., `#icdc-2026-q3-software-release`)
-- `#icdc-banner-hotfix`, `#icdc-hotfix-security-vulnerability-cve-XXXX` — incident-specific channels
-- `#icdc-unit-testing`, `#icdc-2026-q3-software-release` — work-stream channels
+- `#icdc-YYYY-qN-software-release`: per-release channels used through 2026 Q3, now archived; releases and hot fixes run in `#icdc-software-releases`
+- `#icdc-banner-hotfix`, `#icdc-hotfix-security-vulnerability-cve-XXXX`: older incident channels; new hot fixes run in `#icdc-software-releases`
+- `#icdc-unit-testing`: work-stream channel
 
 If a sprint or release announcement needs to reference one of these, link directly to it; do not try to memorize them.
 

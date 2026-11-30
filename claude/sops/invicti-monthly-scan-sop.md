@@ -117,7 +117,7 @@ In this order:
 
 ### Step 5: Communicate
 
-* *Slack*: post the intake summary to `#icdc-security-vulnerabilities` (format in Section 6). Never to `#icdc`.
+* *Slack*: post the intake summary to `#icdc-security` (`C0AT3D3KJN6`) (format in Section 6). Never to `#icdc`.
 * *NCI Security*: acknowledge receipt, state the plan and target dates against the SLA dates, and submit any disposition requests. Outlook-compatible HTML tables. Status updates follow the same shape with tier promotion status.
 * **No internal tracking references in NCI Security communications.** Jira is internal to FNL. Emails to the ISSO and NCI Security carry findings, evidence, reasoning, dates, and tier status (DEV / QA / Stage / Prod) only: no Jira keys, epic names, GitHub PR links, or repository names. The Jira comment and the disposition register are the internal cross-walk between what was sent and which ticket owns it. (TPM decision 2026-09-15.)
 
@@ -150,7 +150,7 @@ Standing disposition candidates as of September 2026 (submitted to NCI Security 
 
 ---
 
-## 6. Slack conventions for `#icdc-security-vulnerabilities`
+## 6. Slack conventions for `#icdc-security`
 
 * Intake post: scan date and target per environment, risk level, counts by severity, New / Carryover / Resolved / Regression lists by finding name, nearest due date with days remaining, epic key. Emoji headers, short lines.
 * Status post: the at-risk and breached rows first, then everything else in due-date order.

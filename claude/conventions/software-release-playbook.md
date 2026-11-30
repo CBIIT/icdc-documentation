@@ -174,7 +174,8 @@ The TPM is the single authorization pivot; no untested build skips a tier.
 | **Release notes template** | `claude/templates/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
 | **Release Dashboard** | `ICDC Software Development / ICDC Software Releases / Release Dashboards`, one folder per calendar year, on the NCI-CBIIT-FNL-ICDC SharePoint site | The per-release **instrument**: versions, Deployment Package Number, dates |
 | **Invicti scan epics** | Jira, one per monthly scan (`invicti-scan-epic-template.md`) | Security findings a release remediates; SLA due dates |
-| **Release coordination channel** | `#icdc-<year>-q<N>-software-release` | RC coordination, build announcements, and bug triage while an RC is being prepared |
+| **Release channel** | `#icdc-software-releases` (`C0CAQP21JDC`) | Standing channel for every release and hot fix: RC coordination, build announcements, and bug triage while an RC is being prepared |
+| **Security channel** | `#icdc-security` (`C0AT3D3KJN6`) | Invicti and Twistlock scan intake, triage, and dispositions |
 | **QA channel** | `#icdc-test-questions` | Default channel for bug reporting and QA coordination |
 | **ICDC operational skill** | `claude/SKILL.md` | Umbrella SOP: JQL, Jira quirks, deck standards, roster |
 
@@ -209,10 +210,10 @@ One linear ladder, no skips: **Dev → QA → Stage → Prod** (`workflow.md`). 
 
 | Channel | Workspace | Purpose |
 |---|---|---|
-| `#icdc-<year>-q<N>-software-release` | ICDC Slack | Release coordination: build announcements, QA regression and promotion posts, slip notices, bug triage while an RC is being prepared |
+| `#icdc-software-releases` (`C0CAQP21JDC`) | ICDC Slack | **Standing release channel** for every software release and hot fix: build announcements, release tags, QA regression and promotion posts, slip notices, bug triage while an RC is being prepared. Each release starts with a kickoff post naming its Fix Version. |
 | `#icdc-test-questions` (`CNPLNFR2R`) | ICDC Slack | Default channel for bug reporting and QA coordination |
 | `#icdc-devops` (`CKENP6AH3`) | ICDC Slack | Deployment activity |
-| `#icdc-security` (`C0AT3D3KJN6`) | ICDC Slack | Invicti findings and remediation status |
+| `#icdc-security` (`C0AT3D3KJN6`) | ICDC Slack | **Security channel**: Invicti and Twistlock scan intake posts, triage, dispositions, and NCI Security follow-ups. Fixes ship through the release channel. |
 | `#icdc` (`CE0EA6W93`) | ICDC Slack | Primary announcement channel |
 | `#tech_channel` | **NCI CRDC** workspace | **External** production release announcement |
 
@@ -222,7 +223,7 @@ One linear ladder, no skips: **Dev → QA → Stage → Prod** (`workflow.md`). 
 
 ### Phase 0: Planning & Kickoff *(TPM)*
 1. Clone the month's Release Dashboard into the calendar-year folder; set the four milestone dates, with Production before the next Invicti Production scan and no later than the earliest open finding's SLA due date.
-2. Create the release's Jira Fix Version, `ICDC <Month YYYY> Software Release`, with no dates.
+2. Create the release's Jira Fix Version, `ICDC <Month YYYY> Software Release`, with no dates, and post the release kickoff in `#icdc-software-releases` (`C0CAQP21JDC`) naming it.
 3. Create the Deployment Package, Stage, and Production tasks from the release ticket spec, linked to the Invicti scan epic(s) the release remediates.
 4. Confirm scope with the Fix Version query (`release-notes-template.md`, Deriving the scope).
 
@@ -391,3 +392,4 @@ A hotfix patches **production** outside the monthly cycle; a security finding wh
 | v3.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`ICDC <Month YYYY>`, `release-<yyyy>-<mm>`; patch releases `ICDC <Month YYYY> Patch`, `release-<yyyy>-<mm>-patch`) instead of by Frontend version; recorded why notes stay on `bento-icdc-frontend`. Kept in lockstep with CTDC playbook v12.1. | Gina Kuffel |
 | v3.2 (2026-11-30) | Fix Version names gain `Software Release` (`ICDC <Month YYYY> Software Release`) and patch releases are renamed hot fix releases (`ICDC <Month YYYY> Hot Fix`, tag `-hotfix`), matching CTDC; a hot fix always increments the patch number. | Gina Kuffel |
 | v3.3 (2026-11-30) | New *What a ticket records at Ready for QA Testing*: Service Build Version and GitHub Release Tag on every code ticket; QA checks the tag's `versions.yaml` covers the ticket's builds before testing; no data fields, since every tier loads from the Release Packages; kept in lockstep with CTDC playbook v12.3. | Gina Kuffel |
+| v3.4 (2026-11-30) | Standing Slack channels, kept in lockstep with CTDC: `#icdc-software-releases` (renamed from `#icdc-monthly-software-releases`) for every release and hot fix, `#icdc-security` for scan intake and triage (`#icdc-security-vulnerabilities` archived); Phase 0 posts a release kickoff. | Gina Kuffel |
