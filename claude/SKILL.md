@@ -325,7 +325,7 @@ Run these checks before each standup:
 **Also verify before building:**
 - **Sprint name**: the sprint being reviewed is NOT the active sprint (active = next one). Use `GET /rest/agile/1.0/board/574/sprint` to confirm dates match the meeting date.
 - **Ticket counts per metric** — total, done, carry-over, by status, by type, by assignee. All should sum correctly.
-- **Release scope**: one Fix Version per Production release (`ICDC <Month YYYY>`, `ICDC <Month YYYY> Patch`). Cross-reference the release notes against `fixVersion = "ICDC <Month YYYY>"` and the microservice versions against `versions.yaml` in `CBIIT/icdc-deployment`. Gaps reveal tagging hygiene issues.
+- **Release scope**: one Fix Version per Production release (`ICDC <Month YYYY> Software Release`, `ICDC <Month YYYY> Hot Fix`). Cross-reference the release notes against `fixVersion = "ICDC <Month YYYY> Software Release"` and the microservice versions against `versions.yaml` in `CBIIT/icdc-deployment`. Gaps reveal tagging hygiene issues.
 - **Developer field, not Assignee** — see Section 3 (Jira Quirks). On ICDC the Assignee on a closed ticket is often QA; the Developer field (`customfield_23650`, canonical for all issue types) is the source of truth for who built it.
 
 ---
@@ -722,7 +722,7 @@ claude/
 | `claude/templates/devops-task-template.md` | Drafting or normalizing a DevOps task: infrastructure, Prefect workers, buckets, KMS, security groups, environment variables (7 sections; canonical ICDC-4274) |
 | `claude/templates/general-task-template.md` | Drafting a task no other template covers: backend or API work, spikes, audits and surveys, documentation (4 sections; canonical ICDC-4284) |
 | `claude/conventions/slack-communication.md` | Composing ICDC Slack posts; channels, audiences, and message conventions (moved out of SKILL.md Section 14) |
-| `claude/conventions/software-release-playbook.md` | Planning, running, or closing out a monthly or patch software release |
+| `claude/conventions/software-release-playbook.md` | Planning, running, or closing out a monthly or hot fix software release |
 | `claude/templates/release-notes-template.md` | Writing the GitHub release notes for a software release (published on `bento-icdc-frontend`, shown on the News page) |
 | `claude/templates/sprint-review-deck/README.md` | Building a Sprint Review + Retro deck; read first, then copy the previous `config.sprintNN.json` |
 

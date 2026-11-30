@@ -1,6 +1,6 @@
 # 📣 Release Notes Template
 
-> **Use this template for the GitHub release notes of every ICDC software release, monthly or patch.** The notes are the body of a GitHub release on `CBIIT/bento-icdc-frontend`, and the ICDC **News** page (`caninecommons.cancer.gov`) loads them from there through the GitHub API, so every release note is published on the site as well as on GitHub. Companions: the Software Release Playbook (`../conventions/software-release-playbook.md`) and the Release Ticket Templates (`release-ticket-templates.md`). CTDC's equivalent is `CBIIT/ctdc-documentation/claude/templates/release-notes-template.md`; the differences are listed at the end.
+> **Use this template for the GitHub release notes of every ICDC software release, monthly or hot fix.** The notes are the body of a GitHub release on `CBIIT/bento-icdc-frontend`, and the ICDC **News** page (`caninecommons.cancer.gov`) loads them from there through the GitHub API, so every release note is published on the site as well as on GitHub. Companions: the Software Release Playbook (`../conventions/software-release-playbook.md`) and the Release Ticket Templates (`release-ticket-templates.md`). CTDC's equivalent is `CBIIT/ctdc-documentation/claude/templates/release-notes-template.md`; the differences are listed at the end.
 
 **Why this template**
 
@@ -27,7 +27,7 @@ The full release, with its section headings, stays readable on GitHub through th
 2. Pull every shipped ticket with one JQL query on the release's Fix Version, excluding test artifacts:
 
    ```
-   project = ICDC AND fixVersion = "ICDC <Month YYYY>" AND issuetype not in ("Test", "Test Set", "Test Execution") ORDER BY key ASC
+   project = ICDC AND fixVersion = "ICDC <Month YYYY> Software Release" AND issuetype not in ("Test", "Test Set", "Test Execution") ORDER BY key ASC
    ```
 
 3. For each ticket, confirm what shipped against the merged pull requests on the release branch. When a ticket's description is empty or a pull request changed the scope, the code wins.
@@ -40,8 +40,8 @@ The full release, with its section headings, stays readable on GitHub through th
 ## GitHub release fields
 
 * *Repository*: `CBIIT/bento-icdc-frontend`. Data model releases are published separately on `CBIIT/icdc-model-tool`, and the News page shows them as their own card.
-* *Release title*: the release name, the same as its Jira Fix Version: `ICDC <Month YYYY>` for a monthly release, `ICDC <Month YYYY> Patch` for a patch release (`ICDC <Month YYYY> Patch 2` for a second patch in the same month).
-* *Tag*: a new tag created with the release, from the release name: `release-<yyyy>-<mm>`, `release-<yyyy>-<mm>-patch`, or `release-<yyyy>-<mm>-patch-2`. Example: `release-2026-12` for `ICDC December 2026`.
+* *Release title*: the release name, the same as its Jira Fix Version: `ICDC <Month YYYY> Software Release` for a monthly release, `ICDC <Month YYYY> Hot Fix` for a hot fix release (`ICDC <Month YYYY> Hot Fix 2` for a second hot fix in the same month).
+* *Tag*: a new tag created with the release, from the release name: `release-<yyyy>-<mm>`, `release-<yyyy>-<mm>-hotfix`, or `release-<yyyy>-<mm>-hotfix-2`. Example: `release-2026-12` for `ICDC December 2026 Software Release`.
 * *Target*: the `main` commit that went to Production (the commit carrying the Frontend's gamma tag), after Engineering has merged and tagged the release.
 * *Why the release name, not a version number*: the release is the whole Deployment Package, not the Frontend. A release that does not change the Frontend has no new Frontend version to use as a title or tag, so naming the release after the Frontend collides with the release before it. The release name matches the Jira Fix Version and the Release Dashboard, and every microservice version stays in Build Details.
 * *Earlier releases* keep the titles and tags they were published with.
@@ -143,6 +143,7 @@ A Bug Fix that resolves an earlier release's Known Limitation says so: "This res
 
 ## Changelog
 
+- **v2.2 (2026-11-30)**: Release titles use the Fix Version name, `ICDC <Month YYYY> Software Release` or `ICDC <Month YYYY> Hot Fix`; hot fix tags end `-hotfix` (was `-patch`).
 - **v2.1 (2026-11-24)**: GitHub releases are titled and tagged by release name (`ICDC <Month YYYY>`, tag `release-<yyyy>-<mm>`; patch releases add `Patch` and `-patch`), matching the Jira Fix Version, instead of by Frontend version. Release notes stay on `CBIIT/bento-icdc-frontend`: the deployment repository is private, and the News page reads releases anonymously from the browser. CTDC changed in lockstep (v2.1).
 - **v2 (2026-11-24)**: Scope is one release-level Fix Version (`ICDC <Month YYYY>` or `ICDC <Month YYYY> Patch`) instead of one per microservice; Build Details come from `versions.yaml` in `CBIIT/icdc-deployment` at the deployed package's tag; the cross-check compares changed microservice versions with the pull requests of tickets in the Fix Version. CTDC changed in lockstep (v2).
 - **v1 (2026-10-23)**: Ported from CTDC's Release Notes Template (v1, 2026-10-23). ICDC differences: published on `CBIIT/bento-icdc-frontend` and rendered on the ICDC News page; Build Details written without outer pipes and limited to the service names the News page parser recognizes (no Auth, adds Data Retriever); category named in Security, Bug Fix, and Known Limitation labels; `/version` check; News page render check after publishing.

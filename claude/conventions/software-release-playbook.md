@@ -1,6 +1,6 @@
 # 🚀 ICDC Software Release Playbook
 
-> **Use this playbook for every ICDC software release, monthly or patch, from scope confirmation through Feature Freeze, Release Candidate (RC) build, promotion up the environment ladder, production ("Gamma") deployment, close-out, and retro.** It is the standing process document. The per-release *instrument* is the **Release Dashboard** (`ICDC Monthly Release <Month YYYY>.xlsx`), which also holds every deployment date. When the playbook and the dashboard disagree, the playbook governs the process and the dashboard governs the dates and versions.
+> **Use this playbook for every ICDC software release, monthly or hot fix, from scope confirmation through Feature Freeze, Release Candidate (RC) build, promotion up the environment ladder, production ("Gamma") deployment, close-out, and retro.** It is the standing process document. The per-release *instrument* is the **Release Dashboard** (`ICDC Monthly Release <Month YYYY>.xlsx`), which also holds every deployment date. When the playbook and the dashboard disagree, the playbook governs the process and the dashboard governs the dates and versions.
 >
 > CTDC's equivalent, kept in lockstep, is `CBIIT/ctdc-documentation/claude/workflows/software-release-playbook.md`. The gates, branching, and close-out are the same; the differences are listed at the end of this file.
 
@@ -12,7 +12,7 @@ The Release Dashboard is the *checklist* for one release and the release tickets
 
 **Software releases vs. data releases.** Strictly separate; never conflated. This playbook covers *software* (versioned application microservices). Study loads, OpenSearch index rebuilds, and data model versions (published on `CBIIT/icdc-model-tool`) are *data* releases with their own tasks and SOP (`data-operations-study-submission-sop.md`). Data work may run in parallel but does not gate a software release.
 
-**Cadence.** **Monthly** (`<Month YYYY>` naming), so that fixes for the monthly NCI Invicti scan findings reach Production on a predictable schedule. Each Production deployment lands before the next monthly Invicti Production scan. A **patch release** is an out-of-band release with its own tickets when a security finding's SLA due date falls before the next scheduled release. Patch releases follow this same playbook on a compressed timeline.
+**Cadence.** **Monthly** (`<Month YYYY>` naming), so that fixes for the monthly NCI Invicti scan findings reach Production on a predictable schedule. Each Production deployment lands before the next monthly Invicti Production scan. A **hot fix release** is an out-of-band release with its own tickets when a security finding's SLA due date falls before the next scheduled release. Hot fix releases follow this same playbook on a compressed timeline.
 
 ---
 
@@ -36,7 +36,7 @@ The Release Dashboard is the *checklist* for one release and the release tickets
 ### Internal releases, Fix Versions, and release notes
 
 - **Every build is an internal release**: a beta Docker build handed to QA, named `major.minor.patch.jenkins-build-number`. Builds are not Jira versions.
-- **One Jira Fix Version per Production release**, named for the release, never for a microservice or a package: `ICDC <Month YYYY>` for a monthly release, `ICDC <Month YYYY> Patch` for an out-of-band release. The TPM creates it in Phase 0, leaves its dates empty (dates live on the Release Dashboard), and marks it *Released* when the Production deployment closes.
+- **One Jira Fix Version per Production release**, named for the release, never for a microservice or a package: `ICDC <Month YYYY> Software Release` for a monthly release, `ICDC <Month YYYY> Hot Fix` for an out-of-band release. The TPM creates it in Phase 0, leaves its dates empty (dates live on the Release Dashboard), and marks it *Released* when the Production deployment closes.
 - **Stamping**: every story, bug, and finding ticket whose code ships in the release gets that release's Fix Version when it enters a QA build. After the Release Candidate is cut, new `develop` work gets the *next* release's Fix Version; release-blocker fixes on the RC keep the current one. A ticket that slips is moved to the next release's Fix Version, never left on both.
 - **The Fix Version is the scope of the release notes.** There is no version merge: the scope is one Fix Version from the start.
 - **Microservice versions are not Jira versions.** Each service's version lives in its git tag, its Docker image, and `/version`; the deployment package's `versions.yaml` in `CBIIT/icdc-deployment` pins the exact version of every service, and the Deployment Package task records it on the Release Dashboard. Which service a ticket changed is shown by its pull request (one ticket, one pull request).
@@ -92,7 +92,7 @@ The TPM creates the release tickets from [`release-ticket-templates.md`](../temp
 | **Stage deployment** | Task | `Deploy <Month YYYY> monthly release to ICDC Stage` | Fiscal-year release epic | DevOps (`nguca`) | Blocks Prod; relates to the Invicti scan epic(s) remediated |
 | **Prod deployment** | Task | `Deploy <Month YYYY> monthly release to ICDC Production` | Fiscal-year release epic | DevOps (`nguca`) | Relates to the Invicti scan epic(s) remediated |
 
-Canonical October 2026 examples: ICDC-4296 (Deployment Package), ICDC-4291 (Stage), ICDC-4292 (Prod). Patch releases use the same tickets with "patch release" in the summary.
+Canonical October 2026 examples: ICDC-4296 (Deployment Package), ICDC-4291 (Stage), ICDC-4292 (Prod). Hot fix releases use the same tickets with "hot fix release" in the summary.
 
 ---
 
@@ -127,7 +127,7 @@ Not every microservice bumps every release; the Release Dashboard records the ex
 | **Deployments** | `CBIIT/icdc-deployment` | Deployment configurations and `versions.yaml`, which pins every microservice version in each Deployment Package (not a versioned microservice) |
 | **OpenSearch backup** | *(internal)* | Snapshot version when a restore is required; also the rollback point |
 
-**Where release notes live:** GitHub releases on **`CBIIT/bento-icdc-frontend`**, titled and tagged by release name (`ICDC <Month YYYY>`, `release-<yyyy>-<mm>`), not by Frontend version. They stay in the Frontend repository because the ICDC News page reads releases anonymously from the visitor's browser, and `CBIIT/icdc-deployment` is private. Release notes are written from the [Release Notes Template](../templates/release-notes-template.md). The ICDC **News** page loads them from GitHub, so publishing the release also publishes it on the site.
+**Where release notes live:** GitHub releases on **`CBIIT/bento-icdc-frontend`**, titled and tagged by release name (`ICDC <Month YYYY> Software Release`, `release-<yyyy>-<mm>`), not by Frontend version. They stay in the Frontend repository because the ICDC News page reads releases anonymously from the visitor's browser, and `CBIIT/icdc-deployment` is private. Release notes are written from the [Release Notes Template](../templates/release-notes-template.md). The ICDC **News** page loads them from GitHub, so publishing the release also publishes it on the site.
 
 ---
 
@@ -207,7 +207,7 @@ One linear ladder, no skips: **Dev → QA → Stage → Prod** (`workflow.md`). 
 
 ### Phase 0: Planning & Kickoff *(TPM)*
 1. Clone the month's Release Dashboard into the calendar-year folder; set the four milestone dates, with Production before the next Invicti Production scan and no later than the earliest open finding's SLA due date.
-2. Create the release's Jira Fix Version, `ICDC <Month YYYY>`, with no dates.
+2. Create the release's Jira Fix Version, `ICDC <Month YYYY> Software Release`, with no dates.
 3. Create the Deployment Package, Stage, and Production tasks from the release ticket spec, linked to the Invicti scan epic(s) the release remediates.
 4. Confirm scope with the Fix Version query (`release-notes-template.md`, Deriving the scope).
 
@@ -299,17 +299,17 @@ One linear ladder, no skips: **Dev → QA → Stage → Prod** (`workflow.md`). 
 
 ---
 
-## 🔥 Hot Fixes and Patch Releases
+## 🔥 Hot Fixes
 
-A hotfix patches **production** outside the monthly cycle; a security finding whose SLA due date falls before the next scheduled release is shipped this way as a **patch release**, with its own release tickets.
+A hotfix patches **production** outside the monthly cycle; a security finding whose SLA due date falls before the next scheduled release is shipped this way as a **hot fix release**, with its own release tickets.
 
 - The Tech Lead creates a **`hotfix_branch`** from **`main`** (not `develop`).
 - **Version**: each microservice the hotfix changes takes the next patch number of the version **running in Production**: `x.y.z` becomes `x.y.(z+1)`. Microservices the hotfix does not change keep their versions. Example: with Frontend `4.3.0.528` and Backend `14.15.1.3` in Production, a hotfix to both ships as Frontend `4.3.1.<build>` and Backend `14.15.2.<build>`.
 - **Never ship a hotfix by bumping only the build number.** A build-only bump hides the change: `/version` and the Build Details cannot tell the hotfix apart from the release it patched.
-- **Jira Fix Version**: the TPM creates one Fix Version for the patch release, `ICDC <Month YYYY> Patch` (add ` 2` for a second patch in the same month), and the hotfix tickets are stamped with it, not with the next monthly release's Fix Version.
+- **Jira Fix Version**: the TPM creates one Fix Version for the hot fix release, `ICDC <Month YYYY> Hot Fix` (add ` 2` for a second hot fix in the same month), and the hotfix tickets are stamped with it, not with the next monthly release's Fix Version.
 - On completion, merge into **both `main` and `develop`**; tag `main` with `x.y.(z+1)`. `develop` stays on its own minor line, so the merge does not change its version.
 - DevOps deploys up the ladder, fast-tracked, with QA smoke verification at each tier.
-- **Release notes**: a patch release gets its own GitHub release notes from the Release Notes Template (`../templates/release-notes-template.md`), titled `ICDC <Month YYYY> Patch` and tagged `release-<yyyy>-<mm>-patch`, published before the next monthly release's notes so the News page shows the newest release.
+- **Release notes**: a hot fix release gets its own GitHub release notes from the Release Notes Template (`../templates/release-notes-template.md`), titled `ICDC <Month YYYY> Hot Fix` and tagged `release-<yyyy>-<mm>-hotfix`, published before the next monthly release's notes so the News page shows the newest release.
 - A hotfix is **not** a rollback: it rolls the fix *forward*. Use Rollback & Recovery only when a bad deploy must be reverted.
 
 ---
@@ -346,7 +346,7 @@ A hotfix patches **production** outside the monthly cycle; a security finding wh
 - **Deployment Package:** the set of microservice versions shipping in a release, recorded with its Deployment Package Number on the Release Dashboard.
 - **Feature Freeze:** all user stories complete; no new feature work; bugs still fixable.
 - **Code Freeze:** entire codebase frozen; only release-blocker fixes after.
-- **Patch release:** an out-of-band release driven by a security finding's SLA due date.
+- **Hot fix release:** an out-of-band release driven by a security finding's SLA due date.
 - **Release blocker:** a defect that stops promotion; resets the QA clock.
 - **Bugs Parking Lot:** the unprioritized Jira holding area for new bugs, triaged by the TPM.
 - **Katalon:** the automated regression test suite; results archived in SharePoint.
@@ -358,7 +358,7 @@ A hotfix patches **production** outside the monthly cycle; a security finding wh
 
 ## 🔀 Differences from CTDC
 
-* *Cadence*: monthly, timed to the Invicti scan cycle, with patch releases for SLA-driven fixes; CTDC releases quarterly.
+* *Cadence*: monthly, timed to the Invicti scan cycle, with hot fix releases for SLA-driven fixes; CTDC releases quarterly.
 * *Microservices*: Frontend, Backend, File Service, Interop, Data Retriever. **No Auth service and no NIH RAS.**
 * *Version check*: `/version`; CTDC uses the `/#/sysinfo` page.
 * *Release notes*: published on `CBIIT/bento-icdc-frontend` and rendered on the ICDC News page; CTDC publishes on `CBIIT/crdc-ctdc-starter-kit`.
@@ -374,3 +374,4 @@ A hotfix patches **production** outside the monthly cycle; a security finding wh
 | v2 (2026-11-24) | Version rules added to Semantic Versioning (kept in lockstep with CTDC playbook v11): each monthly release opens the next minor line on `develop`; patch numbers on a released line are reserved for release-blocker fixes and hotfixes; every Production deployment changes at least the patch; unchanged microservices keep their version. Hot Fixes now covers per-microservice patch numbering, no build-only bumps, a Fix Version per hotfix version, and release notes for every patch release. Gitflow gains the next-cycle step. Prompted by the August 2026 hotfix shipping as `4.3.0.530` and `14.15.1.4`. | Gina Kuffel |
 | v3 (2026-11-24) | One Jira Fix Version per Production release (`ICDC <Month YYYY>`, `ICDC <Month YYYY> Patch`), created by the TPM in Phase 0 and marked Released at close-out; replaces per-microservice and per-build Fix Versions and the version merge. Microservice versions live in git tags, `/version`, and the deployment package's `versions.yaml`; the Deployment Package Number is not a Jira version. Phase 0, Gitflow, Phase 8 steps 4 and 5, and Hot Fixes updated; deployment repository name corrected to `CBIIT/icdc-deployment`. Kept in lockstep with CTDC playbook v12. | Gina Kuffel |
 | v3.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`ICDC <Month YYYY>`, `release-<yyyy>-<mm>`; patch releases `ICDC <Month YYYY> Patch`, `release-<yyyy>-<mm>-patch`) instead of by Frontend version; recorded why notes stay on `bento-icdc-frontend`. Kept in lockstep with CTDC playbook v12.1. | Gina Kuffel |
+| v3.2 (2026-11-30) | Fix Version names gain `Software Release` (`ICDC <Month YYYY> Software Release`) and patch releases are renamed hot fix releases (`ICDC <Month YYYY> Hot Fix`, tag `-hotfix`), matching CTDC; a hot fix always increments the patch number. | Gina Kuffel |
