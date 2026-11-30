@@ -43,6 +43,21 @@ The Release Dashboard is the *checklist* for one release and the release tickets
 - **The Deployment Package Number is not a Jira version either.** It is the Frontend version plus a package build counter, and it changes whenever DevOps rebuilds the package, even with no code change, so it identifies a deployment, not a release.
 - *Why one release-level Fix Version*: per-microservice Fix Versions meant four or five versions per release plus internal versions to merge, and tickets were regularly tagged to the wrong service or the wrong release. One release-level Fix Version can be created before work starts and gives the release notes a single query. Per-microservice Fix Versions already in Jira stay as history.
 
+### What a ticket records at Ready for QA Testing
+
+Before a ticket moves to *Ready for QA Testing*, the developer records:
+
+| Field | Example | Records |
+|---|---|---|
+| **Service Build Version** | `FE 4.4.0.6` (one per service the ticket changed) | The service build the ticket's pull request first landed in |
+| **GitHub Release Tag** | Deployment Package Number | The `icdc-deployment` release tag deployed to QA |
+
+- Enter **Not Applicable** for any value that doesn't apply, for example a ticket with no code.
+- **QA's check before testing**: the deployed tag's `versions.yaml` is at or above every Service Build Version on the ticket. If it isn't, the fix is not in the package QA deployed, and the ticket goes back to the developer.
+- *Why both a build and a tag*: `versions.yaml` changes as developers bump their services, so the release tag shows what QA deployed but not whether a ticket's fix is in it. The build ties the ticket to its code and the tag ties it to the deployment.
+- **Jira fields**: requested from the Jira admin as fields on User Story, Bug, and Task, required on every transition into *Ready for QA Testing*. Until they exist, put the values in the Ready for QA Testing comment.
+- *No data fields*: every tier loads its own Neo4j and OpenSearch from the Release Packages through Prefect, and nothing is backed up and restored between tiers, so reloading the same Release Packages reproduces the data.
+
 ### Beta → Release Candidate → Gamma
 
 Development never stops. Between production releases the team keeps building and pushing new builds to **Dev**, then to **QA**. **Every one of these builds is a beta release**: each increments the build number (the 4th digit), and betas never leave Dev and QA.
@@ -181,7 +196,7 @@ One linear ladder, no skips: **Dev → QA → Stage → Prod** (`workflow.md`). 
 ## 🌿 Versioning & Branching (Gitflow)
 
 - **Feature work:** each ticket in its own branch off `develop`; its PR merges back, the ticket moves to *Ready for Review* (Tech Lead), and merges on approval.
-- **Build:** the Tech Lead reviews all *Ready for Review* issues, stamps the release's Fix Version, builds `develop` into a Docker image, deploys to QA, and moves issues to *Ready for QA Testing* (QA Lead).
+- **Build:** the Tech Lead reviews all *Ready for Review* issues, stamps the release's Fix Version, builds `develop` into a Docker image, deploys to QA, and moves issues to *Ready for QA Testing* (QA Lead) once each records its Service Build Version and GitHub Release Tag.
 - **Release Candidate:** cut from `develop` after Feature Freeze; stabilized on the RC branch.
 - **Blocker fixes:** a new branch from the most recent released-version branch, named `x.y.(z+1)`; PR, new build, QA. **Resets the QA clock.**
 - **Close-out merge:** the RC is merged into **`main`** and tagged with the version, merged back into **`develop`**, and the release branch is deleted.
@@ -217,7 +232,7 @@ One linear ladder, no skips: **Dev → QA → Stage → Prod** (`workflow.md`). 
 1. Fork `develop` into the **RC branch**.
 2. **Record the OpenSearch snapshot version** (the rollback point).
 3. Work the bug-fix window: triaged bugs, reopened bugs, blockers. Each blocker build gets its own `z+1` patch.
-4. Move the build's issues to *Ready for QA Testing* and assign the QA Lead.
+4. Move the build's issues to *Ready for QA Testing* with their Ready for QA values recorded (see *What a ticket records at Ready for QA Testing*) and assign the QA Lead.
 5. Provide the RC to QA; **announce in the release channel**.
 6. **Tech Lead:** complete the Deployment Package task (every microservice version and the Deployment Package Number on the Release Dashboard).
 
@@ -375,3 +390,4 @@ A hotfix patches **production** outside the monthly cycle; a security finding wh
 | v3 (2026-11-24) | One Jira Fix Version per Production release (`ICDC <Month YYYY>`, `ICDC <Month YYYY> Patch`), created by the TPM in Phase 0 and marked Released at close-out; replaces per-microservice and per-build Fix Versions and the version merge. Microservice versions live in git tags, `/version`, and the deployment package's `versions.yaml`; the Deployment Package Number is not a Jira version. Phase 0, Gitflow, Phase 8 steps 4 and 5, and Hot Fixes updated; deployment repository name corrected to `CBIIT/icdc-deployment`. Kept in lockstep with CTDC playbook v12. | Gina Kuffel |
 | v3.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`ICDC <Month YYYY>`, `release-<yyyy>-<mm>`; patch releases `ICDC <Month YYYY> Patch`, `release-<yyyy>-<mm>-patch`) instead of by Frontend version; recorded why notes stay on `bento-icdc-frontend`. Kept in lockstep with CTDC playbook v12.1. | Gina Kuffel |
 | v3.2 (2026-11-30) | Fix Version names gain `Software Release` (`ICDC <Month YYYY> Software Release`) and patch releases are renamed hot fix releases (`ICDC <Month YYYY> Hot Fix`, tag `-hotfix`), matching CTDC; a hot fix always increments the patch number. | Gina Kuffel |
+| v3.3 (2026-11-30) | New *What a ticket records at Ready for QA Testing*: Service Build Version and GitHub Release Tag on every code ticket; QA checks the tag's `versions.yaml` covers the ticket's builds before testing; no data fields, since every tier loads from the Release Packages; kept in lockstep with CTDC playbook v12.3. | Gina Kuffel |
