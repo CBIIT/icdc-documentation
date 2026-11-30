@@ -1,4 +1,4 @@
-# 🛡️ SOP: Monthly Invicti Security Scan Remediation (v1.3, 2026-09-15)
+# 🛡️ SOP: Monthly Invicti Security Scan Remediation (v1.4, 2026-11-30)
 
 > **Use this SOP every time NCI Security delivers an Invicti Enterprise Detailed Scan Report for an ICDC environment.** It covers intake, reconciliation against the prior month, triage, Jira ticketing, communications, tracking, and verification. The Jira mechanics (two-step create, epic link via `customfield_12350`, Developer field, Jira wiki authoring) are the standard ICDC rules in `claude/SKILL.md` and are not repeated here except where the security workflow adds a rule on top.
 
@@ -87,7 +87,7 @@ project = ICDC AND labels = invicti-scan AND statusCategory != Done ORDER BY due
 Classify every finding in the new report:
 
 * *New*: not present in the prior report for this environment. Gets a task.
-* *Carryover*: present in the prior report and still open in Jira. No new task. Listed by key in the epic's Carryover section and linked with `Relates`.
+* *Carryover*: present in the prior report and still open in Jira. No new task. The task moves under the new epic (Step 4) and is listed by key in the epic's Carryover section.
 * *Regression*: present in the new report but its Jira task is Closed. Called out explicitly in the epic and in the Slack post; the closed task is reopened rather than cloned, and a comment records which scan re-observed it and on which environment.
 * *Resolved*: present in the prior report, absent from this one. Listed in the epic's Resolved section; used as evidence to close the prior month's verification task.
 
@@ -111,7 +111,7 @@ In this order:
 
 1. The **epic**, from `invicti-scan-epic-template.md`. Two-step create (placeholder, then full body). Labels `invicti-scan`, `security`, `vulnerability-remediation`, plus `prod-environment` and/or `stage-environment`. Left Unassigned at creation. Attach the report PDFs to the epic.
 2. One **task per New finding**, from `invicti-finding-task-template.md`. Two-step create, then a third `jira_update_issue` with `{"customfield_12350": "<epic key>"}`. Set `duedate`, `priority` (Critical or High severity maps to Jira Critical; Medium to Major; Low to Minor), and labels. Leave Assignee and Developer empty at creation; the tech lead fills both during triage.
-3. `Relates` links from the epic to every Carryover task.
+3. **Move every task still open under the prior epic** to the new one, the prior verification task included: set `customfield_12350` to the new epic key and comment which epic it came from. Then post the closing summary on the prior epic (Shipped with Fix Version, Closed Won't Fix, Moved; format in the epic template) and close it. Only one Invicti epic is open at a time.
 4. One **verification task**: summary `Confirm <Month YYYY> findings absent from <next month> Invicti scan`, assigned to the TPM, due the expected delivery date of the next report (see Cadence, Section 1), linked to the epic via `customfield_12350`.
 5. Confirm every task under the epic has an SLA date (body plus `sla-due-YYYY-MM-DD` label; the `duedate` field once the screen scheme allows it) before reporting the epic as built.
 
@@ -127,7 +127,7 @@ On request, or weekly during an open High or Critical, produce the status table:
 
 ### Step 7: Verify and close
 
-When the next month's report arrives, run Step 2. For each finding absent from the new report, close its task (if not already closed by QA) with a comment naming the report that confirmed it. Close the verification task with the same evidence. Close the epic when all of its New finding tasks are Closed and none are Regressions.
+When the next month's report arrives, run Step 2. For each finding absent from the new report, close its task (if not already closed by QA) with a comment naming the report that confirmed it. Close the verification task with the same evidence. The epic itself closes when the next month's epic is created and its open tasks move there (Step 4); a finding that is never re-observed simply closes on its task.
 
 ---
 
@@ -177,3 +177,4 @@ Standing disposition candidates as of September 2026 (submitted to NCI Security 
 | 2026-09-15 | v1.1. Clock start changed from Scan Time to report delivery date; Stage confirmed public-facing; tickets created Unassigned (TPM decisions). |
 | 2026-09-15 | v1.2. Due Date field confirmed absent from ICDC screens; `sla-due-YYYY-MM-DD` label workaround added. |
 | 2026-09-15 | v1.3. Cadence section added (scans on the 20th, reports a few days later; verification task dated to expected delivery). Rule added: no Jira keys, epic names, or PR links in NCI Security communications. Register location and Step 3 register check added. IP disclosure evidence recorded. |
+| 2026-11-30 | v1.4. One open Invicti epic at a time: open tasks move to the new epic, and the prior epic closes with a closing summary of what shipped (TPM decision). Replaces `Relates` links to carryover tasks. Applied the same day: ICDC-4120 and ICDC-4210 closed, their open tasks moved to ICDC-4249. |
