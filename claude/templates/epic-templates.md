@@ -41,7 +41,7 @@ Each section header is a Jira wiki `h3.` heading using the emoji + bold title fo
 
 - **Card line first.** Line 1 is the card line, exactly one sentence of 140 characters or fewer, then a blank line.
 - **Under 600 words** for the five sections (the card line is not counted). Count before pushing.
-- **No ticket keys in the body.** Related work is named in prose; the Epic Link field and Jira's Links panel carry the relationships.
+- **No ticket keys in the body.** Related work is named in prose; the Epic Link field and Jira's Links panel carry the relationships. An epic's only issue links are to its children, through the Epic Link: do not add `Relates` links between epics to stand in for prose references. User stories, tasks, and bugs record related work as `Relates` links (or `Blocks` where the bug template calls for it). TPM decision, 2026-12-03, in lockstep with CTDC 7b-shared, "Cross-ticket references."
 - **Grounded before drafting.** Verify the live UI in Claude in Chrome for anything user-facing, and read the canonical repo for the mechanism in the Description. Child ticket summaries are not a substitute.
 - **Open access stated where it matters.** ICDC is open access: the public application requires no login. Say so wherever a CTDC pattern might import controlled-access framing.
 - **Underscored identifiers in `{{...}}` monospace** and **curly braces escaped as `\{...\}`** (see "Authoring format").
