@@ -2,7 +2,7 @@
 
 > **Use this template for every ICDC design task.** The canonical example is **ICDC-4242 (Design: Develop prototype for interoperability between ICDC and C3DC)**: normalized 2026-09-04 as the first application of this template, epic-linked to ICDC-3882 (ICDC Human Relevance) and `Relates`-linked to user story ICDC-4244. Future design work should follow the same shape.
 >
-> **Status:** v2 (2026-10-09): section headers and authoring moved to Jira wiki markup; CTDC's template slimmed to this same 6-section shape the same day. v1 (2026-09-04): ported from CTDC's Design Task template v2 (`CBIIT/ctdc-documentation → jira-templates/design-task-template.md`) and **slimmed from 7 to 6 sections** for ICDC: the CTDC 🧩 Design System & Standards section was dropped (Section 508 is a standing site-wide obligation tracked in its own tickets, e.g. ICDC-4225; it does not need restating on every design task). Deliverables and Definition of Done were trimmed to what a prototype-level task needs.
+> **Status:** v3 (2026-12-18): Date Design Started and Date Design Completed removed from the 🖼️ Figma File section, matching CTDC v5. The ticket's Jira history already records when design started and finished; both Figma links filled in now triggers Ready for Review, and the Definition of Done item drops "and completion date". v2 (2026-10-09): section headers and authoring moved to Jira wiki markup; CTDC's template slimmed to this same 6-section shape the same day. v1 (2026-09-04): ported from CTDC's Design Task template v2 (`CBIIT/ctdc-documentation → jira-templates/design-task-template.md`) and **slimmed from 7 to 6 sections** for ICDC: the CTDC 🧩 Design System & Standards section was dropped (Section 508 is a standing site-wide obligation tracked in its own tickets, e.g. ICDC-4225; it does not need restating on every design task). Deliverables and Definition of Done were trimmed to what a prototype-level task needs.
 
 ## Why this template
 
@@ -36,16 +36,14 @@ Each section header is a Jira wiki `h3.` heading using the emoji + bold title fo
 5. `h3. 🖼️ *Figma File*`: Required. The designer fills this in when work begins; leave blank at ticket creation. Format (italic-colon pattern):
    - `* *Figma Design*:`
    - `* *Figma Prototype*:`
-   - `* *Date Design Started*:`
-   - `* *Date Design Completed*:`
 
-   The "Date Design Completed" line is the trigger for moving the ticket to Ready for Review.
+   No start or completion date lines: the ticket's Jira history (created date, status transitions, resolution date) already records when design started and finished. Both Figma links filled in is the trigger for moving the ticket to Ready for Review.
 
 6. `h3. ✅ *Definition of Done*`: Designer's completion checklist as `* [ ]` items. **Not** the user story's acceptance criteria. The ICDC standard set:
    - Figma mockup and prototype published in the shared ICDC Figma workspace
    - Prototype reviewed with the TPM and the feature's stakeholders
    - Redlines documented for engineering handoff
-   - Figma URLs and completion date recorded in this ticket
+   - Figma URLs recorded in this ticket
    - Figma URL added to the linked user story
 
 ## Standing emoji set (6 entries)

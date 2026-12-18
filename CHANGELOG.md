@@ -2,6 +2,13 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Template lockstep fixes
+
+- `design-task-template.md` v3: Date Design Started and Date Design Completed removed from the Figma File section, matching CTDC v5. Both Figma links filled in now triggers Ready for Review.
+- `user-story-template.md` v3.3: a spike or research task points to the General Task template instead of "a free-form Task", matching CTDC.
+- `release-ticket-templates.md` v1.9: the house style no longer cites the retired mcp-atlassian connector. Same fix in CTDC's copy.
+- `jira-templates/README.md`: canonical examples filled in for the Data Submission Review Task (ICDC-4197) and the Data Model Update Task (ICDC-4219); the Data Modeling for Study Submission template has no ICDC ticket yet. The Data Submission Review row now says the task is a child of the study's Data Submission Epic (the parent user story was retired 2026-10-13).
+
 ## 2026-12-18: Repository reorganization (matches `CBIIT/ctdc-documentation`)
 
 - Moved everything except `SKILL.md` out of `claude/` into top-level folders, the same layout as `CBIIT/ctdc-documentation`: `jira-templates/`, `workflows/`, `architecture/`, `epic-summaries/`, `decisions/`, `tools/`, and `archive/`.
