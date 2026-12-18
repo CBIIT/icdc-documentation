@@ -1,0 +1,6 @@
+# Per-sprint deck working files (only the example files are committed)
+tools/sprint-review-deck/config.sprint*.json
+tools/sprint-review-deck/tickets.sprint*.json
+tools/sprint-review-deck/*.pptx
+.DS_Store
+__pycache__/
