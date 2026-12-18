@@ -16,9 +16,12 @@ Documentation, Jira ticket templates, operational workflows, and AI workflow kno
 | [`archive/`](./archive/) | Retired templates and references, kept for history |
 | [`CHANGELOG.md`](./CHANGELOG.md) | How the templates, workflows, and repository structure changed over time |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Naming, writing style, and review conventions |
+| [`ONBOARDING.md`](./ONBOARDING.md) | First-week guide: what to read, access to request, who does what, channels, cadence |
+| [`GLOSSARY.md`](./GLOSSARY.md) | Plain meanings for the terms and acronyms used across ICDC |
 
 ## Where to Start
 
+- **New to the team?** Start at [`ONBOARDING.md`](./ONBOARDING.md); acronyms are in [`GLOSSARY.md`](./GLOSSARY.md).
 - **Writing a Jira ticket?** Start at [`jira-templates/README.md`](./jira-templates/README.md).
 - **Running a recurring process?** Start at [`workflows/README.md`](./workflows/README.md).
 - **Supporting a study submission?** Read the [Data Operations SOP](./workflows/data-operations-study-submission-sop.md).
