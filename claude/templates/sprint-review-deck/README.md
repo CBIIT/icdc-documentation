@@ -1,7 +1,7 @@
 # Sprint Review & Retrospective deck generator
 
 Config-driven `pptxgenjs` generator for the ICDC Sprint Review + Retro deck. **The same `build-deck.js` and `tally.js` live in
-`CBIIT/icdc-documentation` and `CBIIT/ctdc-documentation`.** Keep the two copies identical: when you change one, copy it to the
+`CBIIT/icdc-documentation` (under `claude/templates/sprint-review-deck/`) and `CBIIT/ctdc-documentation` (under `tools/sprint-review-deck/`).** Keep the two copies identical: when you change one, copy it to the
 other in the same session. Slide order and content rules: `claude/SKILL.md` §9.
 
 ## Files

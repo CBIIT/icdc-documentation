@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verify sprint counts in code before writing any deck narrative (SKILL.md §7b).
+ * Verify sprint counts in code before writing any deck narrative (CTDC SKILL.md Section 6b, ICDC Section 7b).
  * Usage: node tally.js config.sprintNN.json
  * Reads cfg.ticketsFile and cfg.sprint.window {start,end} (ISO with offset) for the resolution-window split.
  */
