@@ -153,7 +153,7 @@ h3. ✅ *Definition of Done*
 
 ## House style
 
-`h3.` section headers, emoji-prefixed, with bold titles; `#` numbered lists; italic-label `* *Label*: content` bullets; Jira wiki tables (`||header||` header row, `|cell|` body rows); `{{ }}` for monospace. Bodies are written directly in **Jira wiki markup**: `tracker.nci.nih.gov` is Jira Server/Data Center and the mcp-atlassian connector does not translate Markdown, so Markdown renders as literal `###`, `[text](url)`, and backticks. Push with the two-step create-then-update pattern, escape literal curly braces as `\{` and `\}`, then confirm the render in the Jira UI: the API echo is not a reliable preview. Colons, not em dashes.
+`h3.` section headers, emoji-prefixed, with bold titles; `#` numbered lists; italic-label `* *Label*: content` bullets; Jira wiki tables (`||header||` header row, `|cell|` body rows); `{{ }}` for monospace. Bodies are written directly in **Jira wiki markup**: Jira is written through the REST API v2 from a signed-in `tracker.nci.nih.gov` tab in Claude in Chrome, and nothing on that path converts Markdown, so Markdown renders as literal `###`, `[text](url)`, and backticks. Push with the two-step create-then-update pattern, escape literal curly braces as `\{` and `\}`, then confirm the render in the Jira UI: the API echo is not a reliable preview. Colons, not em dashes.
 
 ---
 
@@ -172,6 +172,7 @@ At the start of each fiscal year, create the new standing epic before the Octobe
 
 ## Changelog
 
+* *v1.9 (2026-12-18)*: House style no longer cites the retired mcp-atlassian connector; Jira is written through the REST API v2 from Claude in Chrome, which also does not convert Markdown. No change to the templates themselves.
 * *v1.8 (2026-11-30)*: Fix Version names gain `Software Release` (`ICDC <Month YYYY> Software Release`) and patch releases are renamed hot fix releases (`ICDC <Month YYYY> Hot Fix`, tag `-hotfix`), matching CTDC; a hot fix always increments the patch number.
 * *v1.7 (2026-11-24)*: One release-level Fix Version per release (`ICDC <Month YYYY>`, `ICDC <Month YYYY> Patch`) replaces per-microservice Fix Versions: ownership table, epic Release Scope, Deployment Package Workflow and Definition of Done, and a new first creation step (create the Fix Version, no dates). Microservice versions are recorded from the package's `versions.yaml`. CTDC changed in lockstep (v8.3).
 * *v1.6 (2026-11-02)*: Standing release epic gains a card line (line 1 of the body), matching CTDC.
