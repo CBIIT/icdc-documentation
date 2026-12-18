@@ -7,6 +7,7 @@ History of this repository's templates, workflows, and structure. Current rules 
 - Added `ONBOARDING.md`: a first-week guide for new team members (what to read by role, access to request, who does what, Slack channels, cadence, house rules), and `GLOSSARY.md`: plain meanings for ICDC and CRDC terms. Both linked from the README; CTDC has matching pages.
 - `workflows/team-conventions.md`: the Jira Quirks section pointed at the retired Atlassian MCP and the folder section still described the pre-reorganization `claude/` layout. Both now point to the current sources (`claude/SKILL.md` Section 3 and the README).
 - `workflows/invicti-monthly-scan-sop.md`: Step 4 uses REST API wording and the `sla-due` label instead of the retired MCP call and the missing `duedate` field. No process change.
+- `claude/SKILL.md` Section 3: assign by Jira username (`{"assignee": {"name": "ranaab"}}`), not email address; an email address is not a username on this Jira instance. `release-ticket-templates.md` v1.10 lists assignee usernames to match.
 
 ## 2026-12-18: Template lockstep fixes
 

@@ -119,8 +119,8 @@ ICDC data-management work has two sub-functions, and each has its own templates 
 - **Bugs:** Issue type `Bug`, written on `jira-templates/bug-template.md`; no `[BUG]` prefix on the summary
 
 ### Assignee Format
-- Use full email address: e.g., `ambar.rana@nih.gov`
-- Do not use display names or usernames alone
+- Use the Jira username, e.g. `{"assignee": {"name": "ranaab"}}`. The usernames are in the roster (Section 11).
+- Do not use email addresses or display names: an email address is not a username on this Jira instance (confirmed 2026-12-18: `ranaab` resolves, `ambar.rana@nih.gov` returns 404), so the assignment fails. This matches CTDC.
 
 ---
 
