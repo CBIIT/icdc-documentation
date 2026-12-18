@@ -11,7 +11,7 @@
  * Output:  <project>_Sprint<N>_Review_Retro_<meetingDateISO>.pptx in the current directory
  *
  * Every number on the deck is computed from tickets.json; the config carries only narrative.
- * Slide order is fixed (CTDC SKILL.md §11c, ICDC §9c): Cover · Agenda · Numbers · Velocity · Goal Scorecard · Work Type ·
+ * Slide order is fixed (CTDC SKILL.md Section 11c, ICDC Section 9c): Cover · Agenda · Numbers · Velocity · Goal Scorecard · Work Type ·
  * Who Did the Work · Carry-Over · Team Announcements · [Data Loading on the Horizon] · [Presenter Intro per demo slot] ·
  * Retro break · Retro board. Bracketed slides come from cfg.horizon and cfg.demos; demo slides are always the last
  * slides before the retro. Every number describes the sprint as of close: nothing that closed afterward.
@@ -26,7 +26,7 @@ const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 // cfg.excludeTypes (e.g. ["Epic"]) drops issue types that are not sprint work before anything is counted
 const d = JSON.parse(fs.readFileSync(path.resolve(path.dirname(cfgPath), cfg.ticketsFile), 'utf8')).filter(x => !(cfg.excludeTypes || []).includes(x.type));
 
-// ---------- palette & type (SKILL.md §9b) ----------
+// ---------- palette & type (CTDC SKILL.md Section 11b, ICDC Section 9b) ----------
 const C = { blue: '20558A', dark: '143458', darkCard: '1E4470', light: 'EAF1F8', red: 'BE0000', green: '16A34A', amber: 'D97706', ink: '1F2937', muted: '64748B', line: 'E2E8F0', white: 'FFFFFF', pale: 'A9C3DF', ice: 'CADCFC' };
 const H = 'Georgia', B = 'Calibri';
 const SEV = { HIGH: C.red, MEDIUM: C.amber, LOW: C.blue };
@@ -344,7 +344,7 @@ if (cfg.horizon) {
   if (Hz.note) tb(s, Hz.note, { x: 0.6, y: 6.5, w: 12.13, h: 0.3, fontSize: 9, italic: true, color: C.muted });
 }
 
-// ================= OPTIONAL: PRESENTER INTRO (SKILL.md §11e), one per cfg.demos slot; always the last slides before the retro =================
+// ================= OPTIONAL: PRESENTER INTRO (CTDC SKILL.md Section 11e, ICDC Section 9e), one per cfg.demos slot; always the last slides before the retro =================
 // cfg.demos: [{ title, why, minutes, presenters: [{ role, name, focus }], see: [..], tickets }]. Absent = no slide.
 (cfg.demos || []).forEach((dm, i) => {
   const s = pres.addSlide(); footer(s, 8 + VS + HZ + 1 + i);
