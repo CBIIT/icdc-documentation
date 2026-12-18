@@ -17,7 +17,7 @@ Then, depending on your role:
 | Role | Read next |
 |---|---|
 | Engineer (frontend, backend) | [`workflows/team-conventions.md`](./workflows/team-conventions.md) and [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) |
-| QA | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) (tiers, sign-off, Final Design QA) and [`jira-templates/bug-template.md`](./jira-templates/bug-template.md) (what a bug report needs; the TPMs create the ticket) |
+| QA | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) (tiers, sign-off, Final Design QA) and [`jira-templates/bug-template.md`](./jira-templates/bug-template.md) (what a bug report needs; Gina or Philip creates the ticket) |
 | DevOps | [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), [`jira-templates/devops-task-template.md`](./jira-templates/devops-task-template.md), [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), and [`workflows/invicti-monthly-scan-sop.md`](./workflows/invicti-monthly-scan-sop.md) |
 | Data Concierge or data engineer | [`workflows/data-operations-study-submission-sop.md`](./workflows/data-operations-study-submission-sop.md), [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), and the data management templates in [`jira-templates/`](./jira-templates/) |
 | Designer | [`jira-templates/design-task-template.md`](./jira-templates/design-task-template.md) and [`jira-templates/user-story-template.md`](./jira-templates/user-story-template.md) |
@@ -42,12 +42,12 @@ Ask your TPM how to request each one, and start in week one: some take a while t
 
 The team roster, with Jira usernames and Slack IDs, is in [`claude/SKILL.md`](./claude/SKILL.md) Section 11. Release roles (who builds, who signs off, who deploys) are in the [Software Release Playbook](./workflows/software-release-playbook.md). In short:
 
-* *TPMs (Gina Kuffel, Stephanie Singleton)*: run sprints, create and triage every Jira ticket, own releases and NCI Security communications
+* *TPM (Gina Kuffel)*: runs sprints, creates and triages Jira tickets, owns releases and NCI Security communications
 * *Tech lead*: technical direction, owner of most epics, triage of bugs and security findings
 * *Engineers*: build features and fixes, one pull request per ticket
 * *QA (SDET)*: tests every build on QA and Stage and signs off promotions
 * *DevOps*: infrastructure, ServiceNow change requests, Stage and Prod deployments
-* *Data Concierge*: guides each study submission from request to release, runs the pre-load Data Submission Review, and owns the CDE Request Workbooks
+* *Data Concierge (Philip Musk)*: creates Jira tickets with the TPM; guides each study submission from request to release, runs the pre-load Data Submission Review, and owns the CDE Request Workbooks
 * *Designer*: Figma designs and Final Design QA
 
 ---
@@ -84,7 +84,7 @@ The full routing guide, including when to use which channel and how to mention p
 
 * *Every change follows Dev → QA → Stage → Prod.* Nothing skips a tier.
 * *One Jira ticket, one pull request.* Group related tickets into a wave of work, never into one combined PR. See [`workflows/team-conventions.md`](./workflows/team-conventions.md).
-* *Only the TPMs create Jira tickets*: Gina Kuffel and Stephanie Singleton. To get a ticket created (a bug, a task, a story), ask one of them, in the channel or directly, with what you saw or need. The templates in [`jira-templates/`](./jira-templates/) show what each ticket will contain, so you know what to include.
+* *Only Gina Kuffel (TPM) and Philip Musk (Data Concierge) create Jira tickets.* To get a ticket created (a bug, a task, a story), ask one of them, in the channel or directly, with what you saw or need. The templates in [`jira-templates/`](./jira-templates/) show what each ticket will contain, so you know what to include.
 * *Story points are decided by the whole team* at Backlog Refinement. Tickets carry no time boxes or estimates.
 * *Ticket bodies never cite other ticket keys*: Jira's links panel holds the relationships.
 * *No em dashes* in tickets, docs, or messages. Use colons.

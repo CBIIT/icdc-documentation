@@ -4,7 +4,7 @@ History of this repository's templates, workflows, and structure. Current rules 
 
 ## 2026-12-18: Who creates tickets
 
-- Only the TPMs (Gina Kuffel and Stephanie Singleton) create Jira tickets; everyone else asks one of them. Stated in `ONBOARDING.md` (house rules and roles) and at the top of `jira-templates/README.md`.
+- Only Gina Kuffel (TPM) and Philip Musk (Data Concierge) create ICDC Jira tickets; everyone else asks one of them. (Corrected the same day: the first version named Stephanie Singleton, who works on CTDC, not ICDC.) Stated in `ONBOARDING.md` (house rules and roles) and at the top of `jira-templates/README.md`.
 
 ## 2026-12-18: Data pipeline architecture
 
