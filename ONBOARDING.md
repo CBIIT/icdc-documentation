@@ -18,8 +18,8 @@ Then, depending on your role:
 |---|---|
 | Engineer (frontend, backend) | [`workflows/team-conventions.md`](./workflows/team-conventions.md) and [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) |
 | QA | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) (tiers, sign-off, Final Design QA) and [`jira-templates/bug-template.md`](./jira-templates/bug-template.md) |
-| DevOps | [`jira-templates/devops-task-template.md`](./jira-templates/devops-task-template.md), [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), and [`workflows/invicti-monthly-scan-sop.md`](./workflows/invicti-monthly-scan-sop.md) |
-| Data Concierge or data engineer | [`workflows/data-operations-study-submission-sop.md`](./workflows/data-operations-study-submission-sop.md) and the data management templates in [`jira-templates/`](./jira-templates/) |
+| DevOps | [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), [`jira-templates/devops-task-template.md`](./jira-templates/devops-task-template.md), [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), and [`workflows/invicti-monthly-scan-sop.md`](./workflows/invicti-monthly-scan-sop.md) |
+| Data Concierge or data engineer | [`workflows/data-operations-study-submission-sop.md`](./workflows/data-operations-study-submission-sop.md), [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), and the data management templates in [`jira-templates/`](./jira-templates/) |
 | Designer | [`jira-templates/design-task-template.md`](./jira-templates/design-task-template.md) and [`jira-templates/user-story-template.md`](./jira-templates/user-story-template.md) |
 | TPM | [`jira-templates/README.md`](./jira-templates/README.md), [`workflows/README.md`](./workflows/README.md), and [`workflows/slack-communication.md`](./workflows/slack-communication.md) |
 
