@@ -37,13 +37,7 @@ DEV → QA → Stage → Prod
 
 ## Jira Quirks: ICDC Instance
 
-The ICDC Jira instance (`tracker.nci.nih.gov`) uses non-standard epic linking:
-
-- **Epic linking requires a follow-up `jira_update_issue` call** with `{"customfield_12350": "ICDC-XXXX"}`: the standard `epicKey` parameter does not work reliably
-- **Batch-created issues** need this custom field update applied individually to every ticket
-- **Confirmed working issue types:** Epic, Task
-- **Assignee format:** full email address (e.g., `ambar.rana@nih.gov`)
-- After any session gap, re-initialize the Atlassian MCP connection before the first tool call
+The ICDC Jira rules (REST API v2 through Claude in Chrome, epic linking with `customfield_12350`, the Developer field, issue types, assignee format, closing epics) live in `claude/SKILL.md` Section 3, which is kept current. This page used to repeat them for the retired Atlassian MCP; follow Section 3.
 
 ## Project Keys
 
@@ -62,22 +56,9 @@ The ICDC Jira instance (`tracker.nci.nih.gov`) uses non-standard epic linking:
 
 ## Document Storage
 
-- **Leadership-facing documents** (`.docx`): Stored in ICDC SharePoint
-- **Claude knowledge base** (`.md` briefings, decisions, conventions): Stored in `CBIIT/icdc-documentation` under `claude/`
-- Both stores are maintained in parallel: SharePoint for stakeholder access, GitHub for Claude context
-
-## Folder Structure (`claude/`)
-
-```
-claude/
-  SKILL.md              ← SOPs, JQL recipes, Jira quirks, doc standards
-  epics/
-    ICDC-XXXX.md        ← one file per epic; Claude-optimized briefing
-  decisions/
-    *.md                ← rationale for scope, architecture, and process decisions
-  conventions/
-    workflow.md         ← this file; team conventions Claude applies automatically
-```
+- **Leadership-facing documents** (`.docx`): stored in ICDC SharePoint
+- **Repository docs** (templates, workflows, decisions, epic summaries): stored in `CBIIT/icdc-documentation`. Only `SKILL.md` stays in `claude/`; the folder layout is in the repository [`README.md`](../README.md)
+- Both stores are maintained in parallel: SharePoint for stakeholder access, GitHub for the team and for Claude context
 
 ---
-*Last updated: March 2026*
+*Last updated: December 2026*
