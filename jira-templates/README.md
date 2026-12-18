@@ -4,6 +4,8 @@ This directory holds reusable templates for ICDC Jira tickets and related artifa
 
 Templates are organized by **work lane**: the team has two primary functions (software development and data management), and each function has its own set of templates.
 
+
+> **Who creates tickets.** Only the TPMs, Gina Kuffel and Stephanie Singleton, create Jira tickets. Everyone else asks one of them; these templates are published so the whole team knows what a ticket will contain.
 ---
 
 ## Inventory

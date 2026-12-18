@@ -2,6 +2,10 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Who creates tickets
+
+- Only the TPMs (Gina Kuffel and Stephanie Singleton) create Jira tickets; everyone else asks one of them. Stated in `ONBOARDING.md` (house rules and roles) and at the top of `jira-templates/README.md`.
+
 ## 2026-12-18: Data pipeline architecture
 
 - Added `architecture/data-pipeline.md`: the ICDC AWS accounts and security boundary, buckets, Prefect deployments and work pools, the graph database and OpenSearch in each tier, how a study reaches Prod, what is changing, and open questions for engineering. Verified against `CBIIT/ctos-dataops-pipelines`, the deployment configuration, and Jira. Matching page in the CTDC repository.
