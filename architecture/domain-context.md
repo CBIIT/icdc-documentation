@@ -48,6 +48,8 @@ ICDC has three distinct data-movement pathways. Each is owned, scheduled, and sc
 
 #### 1. Study data ingestion: **the Prefect data loading pipeline** (inbound, batch)
 
+> The accounts, buckets, Prefect deployments, and per-tier databases behind this pathway are in [`data-pipeline.md`](./data-pipeline.md).
+
 - **What it does:** Loads all ICDC study data (samples, cases, diagnoses, files, clinical trial metadata) into the ICDC databases from approved source files.
 - **Mechanism:** The **Prefect data loading pipeline**, run per tier, loading Neo4j from the study's Release Packages and reindexing OpenSearch. Not API calls. Not on-the-fly loads. Not the Data Retriever (which is unrelated: Data Retriever deals exclusively with external API data).
 - **Pipeline stages:** Full SDL promotion path: **DEV → QA → Stage → Production**, all on one Data Loading Task (older loads such as COTC021 v.2 used one ticket per environment, e.g. Stage ICDC-4053, Prod ICDC-4061).
