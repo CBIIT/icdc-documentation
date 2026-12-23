@@ -1,6 +1,6 @@
 # 📣 Release Notes Template
 
-> **Use this template for the GitHub release notes of every ICDC software release, monthly or hot fix.** The notes are the body of a GitHub release on `CBIIT/bento-icdc-frontend`, and the ICDC **News** page (`caninecommons.cancer.gov`) loads them from there through the GitHub API, so every release note is published on the site as well as on GitHub. Companions: the Software Release Playbook (`../conventions/software-release-playbook.md`) and the Release Ticket Templates (`release-ticket-templates.md`). CTDC's equivalent is `CBIIT/ctdc-documentation/workflows/release-notes-template.md`; the differences are listed at the end.
+> **Use this template for the GitHub release notes of every ICDC software release, monthly or hot fix.** The notes are the body of a GitHub release on `CBIIT/bento-icdc-frontend`, and the ICDC **News** page (`caninecommons.cancer.gov`) loads them from there through the GitHub API, so every release note is published on the site as well as on GitHub. Companions: the Software Release Playbook (`../workflows/software-release-playbook.md`) and the Release Ticket Templates (`release-ticket-templates.md`). CTDC's equivalent is `CBIIT/ctdc-documentation/workflows/release-notes-template.md`; the differences are listed at the end.
 
 **Why this template**
 

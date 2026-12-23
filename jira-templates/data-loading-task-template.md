@@ -1,6 +1,6 @@
-### 📦 Data Loading Task Template (v2)
+### 📦 Data Loading Task Template (v3)
 
-> **Use this template for every ICDC data management task that loads a study submission into ICDC (either a new study or a study update to an existing study) and promotes it through Dev → QA → Stage → Prod.** Canonical examples: the COTC030 load (**ICDC-4176**) for a single submission, and the COTC021 v.3 load (**ICDC-4195**) for a study update spanning several submissions. This template covers the **loading-data** sub-function of the team's data management work. It is **not** for changes to the data model itself, and **not** for the paired IndexD registration that registers the file GUIDs this load consumes (that uses the IndexD Registration Task template). Kept in lockstep with CTDC's Data Loading Task template (DO-LOAD v10); the differences are the platform specifics in the anatomy below. See "When NOT to use this template" at the end.
+> **Use this template for every ICDC data management task that loads a study submission into ICDC (either a new study or a study update to an existing study) and promotes it through Dev → QA → Stage → Prod.** Canonical examples: the COTC030 load (**ICDC-4176**) for a single submission, and the COTC021 v.3 load (**ICDC-4195**) for a study update spanning several submissions. This template covers the **loading-data** sub-function of the team's data management work. It is **not** for changes to the data model itself, and **not** for the paired IndexD registration that registers the file GUIDs this load consumes (that uses the IndexD Registration Task template). Kept in lockstep with CTDC's Data Loading Task template (DO-LOAD v11); the differences are the platform specifics in the anatomy below. See "When NOT to use this template" at the end.
 
 **Why this template**
 
@@ -139,18 +139,34 @@ Each section header is a Jira wiki `h3.` heading using the emoji + bold title fo
 9. As each environment completes, the tester adds date and initials to Testing Signoff; post the Prefect run links as a comment.
 10. **Prod signoff is the close trigger**: once the Prod row is filled in, transition to Closed.
 
+**Direct-load corrections**
+
+When data already in ICDC must be corrected before a corrected CRDC Submission Portal submission exists, load the corrected file directly with this template, then bring the Portal back in line. The Prefect data loading pipeline can load any file; it does not have to come from a Release Package. No ICDC ticket uses this yet; CTDC-2341 and CTDC-2398 are the cross-project references.
+
+1. *Produce the corrected file.* When the correction involves a mapping or decisions, track it on a General Task under the study's Data Submission Epic (cross-project reference: CTDC-2402). For a simple fix, attach the file to the load ticket directly.
+2. *Load it with this template*, titled `Data Loading: <token> <What> Correction`. End the Load Summary with: "This is a study update to the existing <study> study, loaded directly from the attached file instead of from a CRDC Submission Portal release package." In Submission & Artifacts, keep the AWS Account ID bullet, omit the Release Package bucket bullet, and add one row per file:
+
+   ```
+   ||Submission||CRDC Submission ID||Release Package||
+   |<token> <correction> (direct load)|None: direct load|Attached file {{<file name>}}|
+   ```
+
+   Attach the file to the ticket and name it in the run step of **every** tier: "Run the Prefect data loading pipeline for <tier> with the attached <file>." ICDC loads each tier separately, so the same file must be used in Dev, QA, Stage, and Prod (CTDC loads once and restores the other tiers from backup).
+3. *Bring the Portal back in line.* Keep one corrected metadata-only submission task per study under the Data Submission Epic, with a `Relates` link to every direct-load correction it must include. It produces the Release Package that matches what ICDC holds.
+
 **When NOT to use this template**
 
 - **IndexD registration (registering GUIDs)** → IndexD Registration Task template, the parallel sibling.
 - **Data modeling** → Data Modeling for Study Submission (study-driven) or Data Model Update Task (internally-driven).
 - **Software development** → software development template family.
 - **CRDC platform changes** (Fence, IndexD, Submission Portal upgrades) → owned by CRDC platform teams; out of ICDC scope.
-- **Pure file-creation tickets** (generating a metadata loading file or other upstream artifact) → upstream artifact-creation tasks that feed this load; tracked separately.
+- **Pure file-creation tickets** (generating a metadata loading file or other upstream artifact) → upstream artifact-creation tasks that feed this load; tracked separately. A corrected loading file for a direct-load correction is produced on a General Task (see "Direct-load corrections").
 
 If a submission needs schema changes before it can load, that's a modeling Task the load is blocked on; if it needs IndexD registration, that's the paired IndexD Registration Task running in parallel. Both are separate tickets carried by native Jira links.
 
 **Changelog**
 
+- **v3 (2026-12-23)**: Added "Direct-load corrections", ported from CTDC DO-LOAD v11 (2026-12-10). ICDC differences: the attached file is named in all four tier run steps, because ICDC loads each tier separately. No change to the four sections.
 - **2026-10-22 historical note** (no version bump): recorded that the August 2026 batch (COTC021 v.3, COTC022 v.3, COTC030) was the last loaded on the hybrid pipeline (Dev local `loader.py`; QA lower-tier Jenkins; Stage and Prod upper-tier Jenkins), with Prefect replacing it for every load after. Completed loads keep the workflow they actually ran.
 - **v2 (2026-10-22)**: Realigned with CTDC DO-LOAD v10 (same section layout and rules; platform specifics differ). Loading moved to **Prefect** for every tier: removed the local Dev run, the `loader.py` command block, and the Jenkins lower/upper-tier steps. Submission & Artifacts is **one row per submission** (Submission, CRDC Submission ID, Release Package) with the two constants as bare-value bullets above, so a load spanning several Release Packages lists each beside its Submission ID; motivated by ICDC-4195, where the semicolon-in-one-cell table dropped a late submission. Load Summary slimmed to one to two sentences with no counts (counts are in the Release Packages); Expected Counts deliberately not adopted. Removed the Pre-load workflow phase (its checks are upstream work, as in CTDC). Added the title convention, a required Developer field, the no-handoff rule, a `Relates` link to each submission's DHDM Data Hub tracker, removal of the per-environment verification checklist, and the standing `ICDC Data Related` sprint (id 6645) rule. Run records (Prefect flow-run links) go in a comment. No ticket keys in the body. Changelog moved to the bottom.
 - **v1 (2026-07-30)**: Canonical. Ported from CTDC v5 and revised against ICDC-4175 / ICDC-4176 and `icdc-dataloader`: Neo4j (not Memgraph), hybrid Dev-local / Jenkins pipeline, Task issue type, `Relates` (not `Blocks`) to the paired IndexD task, four-section shape, four-row artifacts table mirroring CTDC-2093, ICDC-4176 canonical.
