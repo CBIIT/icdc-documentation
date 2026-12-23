@@ -5,7 +5,7 @@ History of this repository's templates, workflows, and structure. Current rules 
 ## 2026-12-23: Lockstep with CTDC and stale reference fixes
 
 - `data-loading-task-template.md` v3 and `general-task-template.md` v1.6: added Direct-load corrections, ported from CTDC (DO-LOAD v11, General Task v1.6) and adapted because ICDC loads each tier separately. The Data Operations SOP points to it.
-- Data modeling templates: 22 of 24 `[ICDC-VERIFY]` placeholders resolved from `icdc-model-tool` (`data-model-owners/`) and `crdc-datahub-models`. Still open: the per-submission Teams channel and the modeling Slack channel.
+- Data modeling templates: all 24 `[ICDC-VERIFY]` placeholders resolved, from `icdc-model-tool` (`data-model-owners/`) and `crdc-datahub-models`. The TPM confirmed the ICDC Internal CDE Curation Teams channel and Slack `#data-modeling`.
 - `jira-templates/README.md`: added the missing Release Ticket Templates row; data loading is Prefect in every tier, not Jenkins.
 - Old paths corrected in `jira-templates/README.md`, `workflows/release-notes-template.md`, and `claude/SKILL.md`.
 

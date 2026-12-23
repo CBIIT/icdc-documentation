@@ -68,7 +68,7 @@ These templates were ported from the CTDC documentation repo (`CBIIT/ctdc-docume
 | Submission ingestion source | CRDC Submission Portal | **CRDC Submission Portal (COP / COTC trials enter via the Portal)** |
 | Submission parent | Data Submission Epic per submission (DO-EPIC, since 2026-09-25) | **Same: Data Submission Epic per submission (since 2026-10-13), owned by Philip Musk (ICDC Data Concierge); all submission-related tasks are its children through the Epic Link** |
 
-The templates here have been adapted for these differences where the adaptation is obvious. Where it isn't, **`[ICDC-VERIFY]` callouts** flag what is still unconfirmed. Two remain, both in `data-modeling-for-study-submission-template.md`: the per-submission Teams channel and the modeling Slack channel.
+The templates here have been adapted for these differences where the adaptation is obvious. Where it isn't, mark the assumption with an **`[ICDC-VERIFY]` callout** until it is confirmed. None are open as of 2026-12-23.
 
 ---
 
