@@ -57,6 +57,8 @@ Every Jira task (2a, 3, 5a, and the Data Loading Task that spans 5b and 7) is a 
 
 **8. Production release confirmed.** With the study loaded to Prod (visible at `caninecommons.cancer.gov`) and its files indexed and resolving, the data is fully released: it renders and file downloads work, with no login since ICDC is open access. The Prod row in the load task's Testing Signoff table closes the load; the IndexD GUID spot-check closes the registration task. The Data Concierge confirms the study looks correct in production, which completes the submission epic's Definition of Done; the epic then closes.
 
+**Corrections after Production.** When a study already in Prod must be corrected before a corrected Portal submission exists, load each corrected file directly on its own Data Loading Task (`data-loading-task-template.md`, "Direct-load corrections"), producing the file on a General Task when it needs a mapping. One corrected metadata-only Portal submission per study then brings the Portal back in line, with a `Relates` link to every correction it includes.
+
 ## Reference
 
 **Roles.** Data Concierge = Philip Musk (owns the submission epic; coordinates submission, review, Release to DC and Complete in the Portal, and IndexD; marks Complete once Dev is clean). Loading engineer = whoever is named in the Developer field (`customfield_23650`). QA tester = Valentina Epishina. DM Federal Lead and SME review = Heather Creasy (gates the model `develop` to `master` promotion). Data Model Author = Mark Jensen. ICDC TPM = Gina Kuffel.
